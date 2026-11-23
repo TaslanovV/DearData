@@ -6,14 +6,14 @@ void setup() {
 }
 
 void draw() {
-  background(245);
+  background(52, 58, 70);
   fill(20);
   circle(width / 2, height / 2, 560);
-  fill(245);
+  fill(52, 58, 70);
   circle(width / 2, height / 2, 120);
-  fill(35);
   textAlign(CENTER, CENTER);
-  textSize(16);
+  textSize(20);
+  fill(255);
   text("Dear Data", width / 2, height / 2);
 
   noFill();
@@ -25,6 +25,17 @@ void draw() {
   circle(width/2, height /2, 450);
   circle(width/2, height /2, 524);
 
+
+  float[] grooves = {190, 280, 370, 450, 524};
+
+  noStroke();
+  fill(230);
+  for (int i = 0; i < table.getRowCount(); i++) {
+    int g = i / 20;
+    float angle = TWO_PI * (i % 20) / 20;
+    float r = grooves[g] / 2;
+    circle(width / 2 + cos(angle) * r, height / 2 + sin(angle) * r, 10);
+  }
 
   for (TableRow row : table.rows()) {
     String Date =row.getString("Date");
