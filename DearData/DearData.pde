@@ -1,42 +1,56 @@
 Table table;
 
+//setting center for all circles
+float centerX;
+float centerY;
+
+
+
 void setup() {
   size(1200, 800);
   table = loadTable("songs.csv", "header");
+  centerX = width/2;
+  centerY = height/2;
+}
+//draws the ring around the disk
+void drawRing(){
+  fill(154, 160, 166);
+  noStroke();
+  circle(centerX,centerY,725);
+}
+
+void drawVinyl(){
+  fill(20);
+  noStroke();
+  circle(centerX,centerY,690);
+}
+
+void drawLabel(){
+  fill(240, 230, 210);
+  circle(centerX,centerY,160);
+
 }
 
 void draw() {
   background(52, 58, 70);
-  fill(20);
-  circle(width / 2, height / 2, 560);
-  fill(52, 58, 70);
-  circle(width / 2, height / 2, 120);
-  textAlign(CENTER, CENTER);
-  textSize(20);
-  fill(255);
-  text("Dear Data", width / 2, height / 2);
-
-  noFill();
-  strokeWeight(1);
-  stroke(147);
-  circle(width/2, height /2, 190);
-  circle(width/2, height /2, 280);
-  circle(width/2, height /2, 370);
-  circle(width/2, height /2, 450);
-  circle(width/2, height /2, 524);
+  drawRing();
+  drawVinyl();
+  drawLabel();
 
 
+  //diameters for the grooves
   float[] grooves = {190, 280, 370, 450, 524};
 
   noStroke();
   fill(230);
+  //Fitting the data on the grooves
   for (int i = 0; i < table.getRowCount(); i++) {
-    int g = i / 20;
-    float angle = TWO_PI * (i % 20) / 20;
+    int g = i / 21;
+    float angle = TWO_PI * (i % 21) / 21;
     float r = grooves[g] / 2;
     circle(width / 2 + cos(angle) * r, height / 2 + sin(angle) * r, 10);
   }
-
+//grouping system for the songs
   for (TableRow row : table.rows()) {
     String Date =row.getString("Date");
     String Song = row.getString("Song");
@@ -49,7 +63,7 @@ void draw() {
   }
 }
 
-
+//generalization for thr group
 String groupGenre(String genre) {
   String lowerGenre = genre.toLowerCase();
 
