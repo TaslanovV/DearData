@@ -4,7 +4,10 @@ Table table;
 float centerX;
 float centerY;
 
-
+//where each track starts(inner) and ends(outer)
+float[] trackInnerRadius = {100, 180, 260};
+float[] trackOuterRadius = {165, 245, 330};
+String[] trackNames = {"MORNING", "EVENING", "NIGHT"};
 
 void setup() {
   size(1200, 800);
@@ -28,7 +31,21 @@ void drawVinyl(){
 void drawLabel(){
   fill(240, 230, 210);
   circle(centerX,centerY,160);
+  //hole of the disc
+  fill(30);
+  circle(centerX,centerY,12);
 
+}
+
+void drawGrooves() {
+  noFill();
+  stroke(42);
+  strokeWeight(1);
+  for (int track = 0; track < 3; track++) {
+    for (float r = trackInnerRadius[track]; r <= trackOuterRadius[track]; r += 5) {
+      circle(centerX, centerY, r * 2);
+    }
+  }
 }
 
 void draw() {
@@ -36,6 +53,8 @@ void draw() {
   drawRing();
   drawVinyl();
   drawLabel();
+  drawGrooves();
+
 
 
   //diameters for the grooves
