@@ -97,7 +97,26 @@ void drawGrooves() {
 
 
 
+//which track each time of day goes on
+int periodIndex(String period) {
+  if (period.equals("Morning")) {
+    return 0;
+  } else if (period.equals("Evening")) {
+    return 1;
+  } else {
+    return 2;
+  }
+}
 
+color groupColour(String group) {
+  if (group.equals("hip-hop")) return color(255, 107, 61);
+  if (group.equals("trap"))    return color(176, 124, 255);
+  if (group.equals("rnb"))     return color(255, 95, 162);
+  if (group.equals("soul"))    return color(224, 179, 65);
+  if (group.equals("afro"))    return color(76, 208, 125);
+  if (group.equals("house"))   return color(255, 225, 77);
+  return color(63, 193, 255);  // pop
+}
 
 void draw() {
   background(52, 58, 70);
@@ -120,8 +139,27 @@ void draw() {
     int BPM = row.getInt("BPM");
     String Genre = row.getString("Genre");
     int Plays = row.getInt("Plays");
+    String Period = row.getString("Period");
 
     String group = groupGenre(Genre);
+
+    //which day
+    int dayNumber = days.index(Date);
+    //which track
+    int track = periodIndex(Period);
+    //faster songs go further out in their track
+    float r = map(BPM, 70, 175, trackInnerRadius[track] + 6, trackOuterRadius[track] - 6);
+    //direction of the song's day
+    float angle = dayAngle(dayNumber);
+    //more plays = longer arc
+    float length = map(Plays, 0, 12, 0, TWO_PI / days.size() * 0.85);
+
+    //arc for the song
+    noFill();
+    stroke(groupColour(group));
+    strokeWeight(5);
+    strokeCap(ROUND);
+    arc(centerX, centerY, r * 2, r * 2, angle - length / 2, angle + length / 2);
   }
 }
 
