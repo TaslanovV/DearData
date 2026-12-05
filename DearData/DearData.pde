@@ -46,7 +46,16 @@ void drawGrooves() {
       circle(centerX, centerY, r * 2);
     }
   }
-}
+//writing out the periods of time
+   noStroke();
+   fill(120);
+   textAlign(CENTER, CENTER);
+   textSize(9);
+   for (int track = 0; track < 3; track++) {
+    text(trackNames[track], centerX, centerY - trackOuterRadius[track] - 8);
+   }
+ }
+
 
 void draw() {
   background(52, 58, 70);
