@@ -9,34 +9,72 @@ float[] trackInnerRadius = {100, 180, 260};
 float[] trackOuterRadius = {165, 245, 330};
 String[] trackNames = {"MORNING", "EVENING", "NIGHT"};
 
+//every different date, once each
+StringList days = new StringList();
+
+
+
 void setup() {
   size(1200, 800);
   table = loadTable("songs.csv", "header");
+  //collect each date once as there are 3 dates each
+  for (TableRow row : table.rows()) {
+    String date = row.getString("Date");
+    if (!days.hasValue(date)) {
+      days.append(date);
+    }
+  }
   centerX = width/2;
   centerY = height/2;
 }
 //draws the ring around the disk
-void drawRing(){
-  fill(154, 160, 166);
+void drawRing() {
+  fill(240, 230, 210);
   noStroke();
-  circle(centerX,centerY,725);
+  circle(centerX, centerY, 725);
 }
-
-void drawVinyl(){
+//whole disk
+void drawVinyl() {
   fill(20);
   noStroke();
-  circle(centerX,centerY,690);
+  circle(centerX, centerY, 690);
 }
 
-void drawLabel(){
+
+//small circle in the middle
+void drawLabel() {
   fill(240, 230, 210);
-  circle(centerX,centerY,160);
+  circle(centerX, centerY, 160);
   //hole of the disc
   fill(30);
-  circle(centerX,centerY,12);
-
+  circle(centerX, centerY, 12);
 }
 
+//direction of each day, clockwise from the top
+float dayAngle(int dayNumber) {
+  return -HALF_PI + TWO_PI * (dayNumber + 0.5) / days.size();
+}
+
+//dots and dates around the ring
+void drawDays() {
+  textAlign(CENTER, CENTER);
+  for (int i = 0; i < days.size(); i++) {
+    float angle = dayAngle(i);
+
+    //dot on the ring
+    fill(40);
+    circle(centerX + cos(angle) * 354, centerY + sin(angle) * 354, 6);
+
+    //day number just outside the ring
+    int dayNumber = int(days.get(i).substring(0, 2));
+    fill(205);
+    textSize(11);
+    text(dayNumber, centerX + cos(angle) * 377, centerY + sin(angle) * 377);
+  }
+}
+
+
+//grooves inside each track
 void drawGrooves() {
   noFill();
   stroke(42);
@@ -46,15 +84,19 @@ void drawGrooves() {
       circle(centerX, centerY, r * 2);
     }
   }
-//writing out the periods of time
-   noStroke();
-   fill(120);
-   textAlign(CENTER, CENTER);
-   textSize(9);
-   for (int track = 0; track < 3; track++) {
+  //writing out the periods of time
+  noStroke();
+  fill(120);
+  textAlign(CENTER, CENTER);
+  textSize(9);
+  for (int track = 0; track < 3; track++) {
+    //center - radius = top of ring, -8 to put it into the middle
     text(trackNames[track], centerX, centerY - trackOuterRadius[track] - 8);
-   }
- }
+  }
+}
+
+
+
 
 
 void draw() {
@@ -63,22 +105,14 @@ void draw() {
   drawVinyl();
   drawLabel();
   drawGrooves();
-
-
-
-  //diameters for the grooves
-  float[] grooves = {190, 280, 370, 450, 524};
+  drawDays();
 
   noStroke();
-  fill(230);
-  //Fitting the data on the grooves
-  for (int i = 0; i < table.getRowCount(); i++) {
-    int g = i / 21;
-    float angle = TWO_PI * (i % 21) / 21;
-    float r = grooves[g] / 2;
-    circle(width / 2 + cos(angle) * r, height / 2 + sin(angle) * r, 10);
-  }
-//grouping system for the songs
+
+
+
+
+  //grouping system for the songs
   for (TableRow row : table.rows()) {
     String Date =row.getString("Date");
     String Song = row.getString("Song");
@@ -91,7 +125,7 @@ void draw() {
   }
 }
 
-//generalization for thr group
+//generalization for the group
 String groupGenre(String genre) {
   String lowerGenre = genre.toLowerCase();
 
