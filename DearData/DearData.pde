@@ -8,8 +8,7 @@ int trackShown = -1;
 String[] groupNames = {"hip-hop", "rnb", "trap", "soul", "house", "pop", "afro"};
 
 //setting center for all circles
-float centerX;
-float centerY;
+PVector center = new PVector();
 
 //where each track starts(inner) and ends(outer)
 float[] trackInnerRadius = {100, 180, 260};
@@ -31,30 +30,30 @@ void setup() {
       days.append(date);
     }
   }
-  centerX = width/2;
-  centerY = height/2;
+  center.x = width/2;
+  center.y = height/2;
 }
 //draws the ring around the disk
 void drawRing() {
   fill(240, 230, 210);
   noStroke();
-  circle(centerX, centerY, 725);
+  circle(center.x, center.y, 725);
 }
 //whole disk
 void drawVinyl() {
   fill(20);
   noStroke();
-  circle(centerX, centerY, 690);
+  circle(center.x, center.y, 690);
 }
 
 
 //small circle in the middle
 void drawLabel() {
   fill(240, 230, 210);
-  circle(centerX, centerY, 160);
+  circle(center.x, center.y, 160);
   //hole of the disc
   fill(30);
-  circle(centerX, centerY, 12);
+  circle(center.x, center.y, 12);
 }
 
 //direction of each day, clockwise from the top
@@ -72,13 +71,13 @@ void drawDays() {
 
     //dot on the ring
     fill(40);
-    circle(centerX + cos(angle) * 354, centerY + sin(angle) * 354, 6);
+    circle(center.x + cos(angle) * 354, center.y + sin(angle) * 354, 6);
 
     //day number just outside the ring
     int dayNumber = int(days.get(i).substring(0, 2));
     fill(205);
     textSize(11);
-    text(dayNumber, centerX + cos(angle) * 377, centerY + sin(angle) * 377);
+    text(dayNumber, center.x + cos(angle) * 377, center.y + sin(angle) * 377);
   }
 }
 
@@ -90,7 +89,7 @@ void drawGrooves() {
   strokeWeight(1);
   for (int track = 0; track < 3; track++) {
     for (float r = trackInnerRadius[track]; r <= trackOuterRadius[track]; r += 5) {
-      circle(centerX, centerY, r * 2);
+      circle(center.x, center.y, r * 2);
     }
   }
   //writing out the periods of time
@@ -100,7 +99,7 @@ void drawGrooves() {
   textSize(9);
   for (int track = 0; track < 3; track++) {
     //center - radius = top of ring, -8 to put it into the middle
-    text(trackNames[track], centerX, centerY - trackOuterRadius[track] - 8);
+    text(trackNames[track], center.x, center.y - trackOuterRadius[track] - 8);
   }
 }
 
@@ -211,7 +210,7 @@ void draw() {
     stroke(groupColour(group), alpha);
     strokeWeight(5);
     strokeCap(ROUND);
-    arc(centerX, centerY, r * 2, r * 2, angle - length / 2, angle + length / 2);
+    arc(center.x, center.y, r * 2, r * 2, angle - length / 2, angle + length / 2);
   }
 
   //to show key
