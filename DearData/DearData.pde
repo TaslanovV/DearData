@@ -1,5 +1,9 @@
 Table table;
 
+boolean showKey = false;
+
+String[] groupNames = {"hip-hop", "rnb", "trap", "soul", "house", "pop", "afro"};
+
 //setting center for all circles
 float centerX;
 float centerY;
@@ -52,7 +56,9 @@ void drawLabel() {
 
 //direction of each day, clockwise from the top
 float dayAngle(int dayNumber) {
-  return -HALF_PI + TWO_PI * (dayNumber + 0.5) / days.size();
+  float sliceSize = 360.0 / days.size();   //degrees per day
+  float degrees = -90 + sliceSize * dayNumber + sliceSize / 2;   //-90 = 12 o'clock
+  return radians(degrees);
 }
 
 //dots and dates around the ring
@@ -118,6 +124,49 @@ color groupColour(String group) {
   return color(63, 193, 255);  // pop
 }
 
+
+//key on the left side
+void Key() {
+  fill(255);
+  textAlign(LEFT, TOP);
+  textSize(14);
+  text("How to read it:", 30, 40);
+
+  fill(190);
+  textSize(12);
+  text("- 1 coloured line = 1 song", 30, 70);
+  text("- 1 slice = 1 day, clockwise", 30, 90);
+  text("- further out on track = faster BPM", 30, 110);
+  text("- longer line = more plays", 30, 130);
+
+  fill(255);
+  textSize(14);
+  text("Genre:", 30, 230);
+
+  //coloured line and name for each genre
+  strokeWeight(5);
+  strokeCap(ROUND);
+  textSize(12);
+  for (int i = 0; i < groupNames.length; i++) {
+    float y = 260 + i * 22;
+    stroke(groupColour(groupNames[i]));
+    line(30, y + 7, 50, y + 7);
+    noStroke();
+    fill(190);
+    text(groupNames[i], 60, y);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
 void draw() {
   background(52, 58, 70);
   drawRing();
@@ -152,7 +201,7 @@ void draw() {
     //direction of the song's day
     float angle = dayAngle(dayNumber);
     //more plays = longer arc
-    float length = map(Plays, 0, 12, 0, TWO_PI / days.size() * 0.85);
+    float length = map(Plays, 0, 12, 0, radians(360.0 / days.size()) * 0.85);
 
     //arc for the song
     noFill();
@@ -161,6 +210,21 @@ void draw() {
     strokeCap(ROUND);
     arc(centerX, centerY, r * 2, r * 2, angle - length / 2, angle + length / 2);
   }
+
+  //to show key
+
+  if (showKey) {
+    Key();
+  }
+
+  //hint and bpm source
+  noStroke();
+  fill(150);
+  textSize(11);
+  textAlign(LEFT, BOTTOM);
+  text("press K for key", 30, height - 20);
+  textAlign(RIGHT, BOTTOM);
+  text("BPM data: songbpm.com", width - 30, height - 20);
 }
 
 //generalization for the group
@@ -181,5 +245,11 @@ String groupGenre(String genre) {
     return "house";
   } else {
     return "pop";
+  }
+}
+
+void keyPressed() {
+  if (key == 'k' || key == 'K') {
+    showKey = !showKey;
   }
 }
