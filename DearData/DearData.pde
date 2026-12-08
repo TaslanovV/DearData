@@ -2,6 +2,9 @@ Table table;
 
 boolean showKey = false;
 
+//which time of day is shown (-1 = all)
+int trackShown = -1;
+
 String[] groupNames = {"hip-hop", "rnb", "trap", "soul", "house", "pop", "afro"};
 
 //setting center for all circles
@@ -138,6 +141,9 @@ void Key() {
   text("- 1 slice = 1 day, clockwise", 30, 90);
   text("- further out on track = faster BPM", 30, 110);
   text("- longer line = more plays", 30, 130);
+  text("Press: ",30,160);
+  text("- 1,2,3 = morning/evening/night", 30, 190);
+  text("- 0 = show all", 30, 210);
 
   fill(255);
   textSize(14);
@@ -159,14 +165,6 @@ void Key() {
 
 
 
-
-
-
-
-
-
-
-
 void draw() {
   background(52, 58, 70);
   drawRing();
@@ -176,7 +174,6 @@ void draw() {
   drawDays();
 
   noStroke();
-
 
 
 
@@ -203,9 +200,15 @@ void draw() {
     //more plays = longer arc
     float length = map(Plays, 0, 12, 0, radians(360.0 / days.size()) * 0.85);
 
+    //fade songs that aren't in the chosen time of day
+    float alpha = 255;
+    if (trackShown != -1 && track != trackShown) {
+      alpha = 30;
+    }
+
     //arc for the song
     noFill();
-    stroke(groupColour(group));
+    stroke(groupColour(group), alpha);
     strokeWeight(5);
     strokeCap(ROUND);
     arc(centerX, centerY, r * 2, r * 2, angle - length / 2, angle + length / 2);
@@ -252,4 +255,10 @@ void keyPressed() {
   if (key == 'k' || key == 'K') {
     showKey = !showKey;
   }
+
+  //1 2 3 show one time of day, 0 shows all
+  if (key == '1') trackShown = 0;
+  if (key == '2') trackShown = 1;
+  if (key == '3') trackShown = 2;
+  if (key == '0') trackShown = -1;
 }
