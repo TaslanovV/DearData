@@ -1,6 +1,7 @@
 Table table;
 
 boolean showKey = false;
+boolean pulsing = false;
 
 //which time of day is shown (-1 = all)
 int trackShown = -1;
@@ -80,6 +81,8 @@ void keyPressed() {
   if (key == 'k' || key == 'K') {
     showKey = !showKey;
   }
+
+  if (key == ' ') pulsing = !pulsing;
 
   //1 2 3 show one time of day, 0 shows all
   if (key == '1') trackShown = 0;

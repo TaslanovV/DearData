@@ -40,7 +40,12 @@ class Song {
     //arc for the song
     noFill();
     stroke(groupColour(group), alpha);
-    strokeWeight(5);
+    int beat = int(3600.0 / BPM);
+    if (pulsing && frameCount % beat < beat / 2) {
+      strokeWeight(9);
+    } else {
+      strokeWeight(5);
+    }
     strokeCap(ROUND);
     arc(vinyl.center.x, vinyl.center.y, r * 2, r * 2, angle - length / 2, angle + length / 2);
   }
