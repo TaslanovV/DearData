@@ -40,6 +40,8 @@ class Song {
     //arc for the song
     noFill();
     stroke(groupColour(group), alpha);
+
+    //code for the pulsing
     int beat = int(3600.0 / BPM);
     if (pulsing && frameCount % beat < beat / 2) {
       strokeWeight(9);

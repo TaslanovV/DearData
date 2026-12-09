@@ -19,7 +19,7 @@ ArrayList<Song> songs = new ArrayList<Song>();
 void setup() {
   size(1200, 800);
   table = loadTable("songs.csv", "header");
-  //collect each date once as there are 3 dates each
+  //add the date if it isn't in the list yet
   for (TableRow row : table.rows()) {
     String date = row.getString("Date");
     if (!days.hasValue(date)) {
