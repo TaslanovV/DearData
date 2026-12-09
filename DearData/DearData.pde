@@ -56,10 +56,10 @@ void draw() {
 
   //hint and bpm source
   noStroke();
-  fill(150);
+  fill(220);
   textSize(11);
   textAlign(LEFT, BOTTOM);
-  text("press K for key", 30, height - 20);
+  text("Press K for key", 30, height - 20);
   textAlign(RIGHT, BOTTOM);
   text("BPM data: songbpm.com", width - 30, height - 20);
 }
