@@ -12,13 +12,14 @@ class Key {
     text("- 1 slice = 1 day, clockwise", 30, 90);
     text("- further out on track = faster BPM", 30, 110);
     text("- longer line = more plays", 30, 130);
-    text("Press: ",30,160);
+    text("Keybindings: ",30,160);
     text("- 1,2,3 = morning/evening/night", 30, 190);
     text("- 0 = show all", 30, 210);
+    text("- space = pause/unpause pulsing",30,225);
 
     fill(255);
     textSize(14);
-    text("Genre:", 30, 230);
+    text("Genre:", 30, 245);
 
     //coloured line and name for each genre
     strokeWeight(5);
